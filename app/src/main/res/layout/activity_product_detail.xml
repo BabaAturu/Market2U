@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark"
+    tools:context=".ui.product.ProductDetailActivity">
+
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#00000000"
+        app:elevation="0dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:title="Mobile Phones"
+            app:titleTextColor="@color/white"
+            app:menu="@menu/product_detail_menu"/> 
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="80dp">
+
+            <!-- Image Carousel (Placeholder) -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="300dp">
+
+                <ImageView
+                    android:id="@+id/imgProduct"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/bg_search_bar"
+                    android:contentDescription="Product Image" />
+
+                <!-- Image Count Indicator -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1/5"
+                    android:textColor="@color/white"
+                    android:background="#80000000"
+                    android:padding="8dp"
+                    android:layout_gravity="bottom|start"
+                    android:layout_margin="16dp"
+                    android:drawableStart="@android:drawable/ic_menu_camera"
+                    android:drawablePadding="4dp"
+                    android:textSize="12sp"
+                    app:drawableTint="@color/white"/>
+            </FrameLayout>
+
+            <!-- Product Details -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@color/surface_dark">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    
+                    <ImageView
+                         android:layout_width="16dp" 
+                         android:layout_height="16dp"
+                         android:src="@android:drawable/ic_menu_myplaces"
+                         app:tint="@color/grey"
+                         android:layout_marginEnd="4dp"/>
+                         
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Addis Ababa, Bole, 8 hours ago"
+                        android:textColor="@color/grey"
+                        android:textSize="12sp" />
+                        
+                    <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+                    
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="3X ✨ TOP+"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:background="#333333"
+                        android:textColor="@color/green_neon"
+                        android:padding="4dp"/>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="New Xiaomi Redmi 13C 256 GB Black"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/tvPrice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ETB 19,000"
+                    android:textColor="@color/green_neon"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp" />
+                    
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Fixed price"
+                    android:textColor="@color/grey"
+                    android:textSize="12sp" />
+
+                <!-- Action Buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="16dp"
+                    android:weightSum="2">
+
+                    <Button
+                        android:id="@+id/btnCallBack"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Request call back"
+                        android:textColor="@color/green_neon"
+                        android:background="@drawable/bg_green_outline"
+                        android:layout_marginEnd="8dp"
+                        app:backgroundTint="@null" 
+                        android:textAllCaps="false"/>
+
+                    <Button
+                        android:id="@+id/btnCall"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Call"
+                        android:textColor="@color/white"
+                        android:background="@drawable/bg_green_filled"
+                        app:backgroundTint="@null"
+                        android:drawableStart="@android:drawable/ic_menu_call"
+                        android:drawableTint="@color/white"
+                        android:textAllCaps="false"/>
+                </LinearLayout>
+                
+                 <!-- Market Price Info -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="12dp"
+                    android:background="#2C2C2C" 
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical">
+                    
+                    <TextView
+                         android:layout_width="0dp"
+                         android:layout_height="wrap_content"
+                         android:layout_weight="1"
+                         android:text="Market price: ETB 17.99 K - 19 K"
+                         android:textColor="@color/white"
+                         android:textSize="14sp"/>
+                         
+                     <ImageView
+                         android:layout_width="24dp"
+                         android:layout_height="24dp"
+                         android:src="@android:drawable/ic_menu_info_details"
+                         app:tint="@color/grey"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Chat Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/surface_dark">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chat with the seller"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Quick Reply Chips -->
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none"
+                    android:layout_marginBottom="12dp">
+                    
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Make an offer"
+                            android:textColor="@color/green_neon"
+                            android:background="@drawable/bg_chip_outline"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
+                            android:layout_marginEnd="8dp"/>
+                            
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Is this available"
+                            android:textColor="@color/green_neon"
+                            android:background="@drawable/bg_chip_outline"
+                             android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
+                            android:layout_marginEnd="8dp"/>
+                            
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Last price"
+                            android:textColor="@color/green_neon"
+                            android:background="@drawable/bg_chip_outline"
+                             android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"/>
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <!-- Input Field -->
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:background="@drawable/bg_input_dark"
+                    android:hint="Write your message here"
+                    android:textColorHint="@color/grey"
+                    android:textColor="@color/white"
+                    android:padding="12dp"
+                    android:gravity="top|start"
+                    android:layout_marginBottom="16dp" />
+
+                <Button
+                    android:id="@+id/btnStartChat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Start chat"
+                    android:textColor="@color/black"
+                    android:background="@drawable/bg_orange_filled" 
+                    app:backgroundTint="@null"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"/>
+
+            </LinearLayout>
+
+            <!-- Product Specifications -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/surface_dark">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Row 1 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+                        
+                        <LinearLayout 
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical" 
+                            android:padding="8dp">
+                            <TextView android:id="@+id/tvBrand" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Xiaomi" android:textColor="@color/white" android:textSize="16sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Brand" android:textColor="@color/grey" android:textSize="12sp"/>
+                        </LinearLayout>
+                        
+                        <LinearLayout 
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical" 
+                            android:padding="8dp">
+                            <TextView android:id="@+id/tvModel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Redmi 13C" android:textColor="@color/white" android:textSize="16sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Model" android:textColor="@color/grey" android:textSize="12sp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Row 2 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+                        
+                        <LinearLayout 
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical" 
+                            android:padding="8dp">
+                            <TextView android:id="@+id/tvCondition" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Brand New" android:textColor="@color/white" android:textSize="16sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Condition" android:textColor="@color/grey" android:textSize="12sp"/>
+                        </LinearLayout>
+                        
+                        <LinearLayout 
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical" 
+                            android:padding="8dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No faults" android:textColor="@color/white" android:textSize="16sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Second Condition" android:textColor="@color/grey" android:textSize="12sp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Row 3 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+                        
+                        <LinearLayout 
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical" 
+                            android:padding="8dp">
+                            <TextView android:id="@+id/tvStorage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="256 GB" android:textColor="@color/white" android:textSize="16sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Internal Storage" android:textColor="@color/grey" android:textSize="12sp"/>
+                        </LinearLayout>
+                        
+                        <LinearLayout 
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical" 
+                            android:padding="8dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="microSD up to 256GB" android:textColor="@color/white" android:textSize="16sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Card Slot" android:textColor="@color/grey" android:textSize="12sp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                    
+                </LinearLayout>
+                
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Show more v"
+                    android:textColor="@color/green_neon"
+                    android:layout_gravity="end"
+                    android:padding="8dp"/>
+            </LinearLayout>
+
+            <!-- Delivery & Store Address -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp"
+                android:background="@color/surface_dark">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Delivery"
+                    android:textColor="@color/white"
+                    android:padding="16dp"
+                    android:drawableStart="@android:drawable/ic_menu_send"
+                    android:drawableEnd="@android:drawable/arrow_down_float"
+                    android:drawablePadding="16dp"
+                    app:drawableTint="@color/white"/>
+                    
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#333333"/>
+                
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Store Address"
+                    android:textColor="@color/white"
+                    android:padding="16dp"
+                    android:drawableStart="@android:drawable/ic_menu_mylocation"
+                    android:drawableEnd="@android:drawable/arrow_down_float"
+                    android:drawablePadding="16dp"
+                    app:drawableTint="@color/white"/>
+            </LinearLayout>
+
+            <!-- Description -->
+            <LinearLayout
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:orientation="vertical"
+                 android:padding="16dp"
+                 android:layout_marginTop="8dp"
+                 android:background="@color/surface_dark">
+                 
+                 <TextView
+                     android:id="@+id/tvDescription"
+                     android:layout_width="match_parent"
+                     android:layout_height="wrap_content"
+                     android:text="Redmi 13C new and packed\nCamera 50MP 2MP 0.08MPTriple\nStorage 256 GB"
+                     android:textColor="@color/white"
+                     android:textSize="14sp"/>
+                     
+                  <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Show more v"
+                    android:textColor="@color/green_neon"
+                    android:layout_gravity="end"
+                    android:paddingTop="8dp"/>
+            </LinearLayout>
+
+            <!-- Seller Profile -->
+             <LinearLayout
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:orientation="horizontal"
+                 android:padding="16dp"
+                 android:layout_marginTop="8dp"
+                 android:background="@color/surface_dark"
+                 android:gravity="center_vertical">
+                 
+                 <ImageView
+                     android:layout_width="48dp"
+                     android:layout_height="48dp"
+                     android:src="@drawable/ic_profile"
+                     app:tint="@color/white"
+                     android:background="@drawable/bg_search_bar_outline"
+                     android:padding="8dp"/>
+                     
+                 <LinearLayout
+                     android:layout_width="0dp"
+                     android:layout_height="wrap_content"
+                     android:layout_weight="1"
+                     android:orientation="vertical"
+                     android:layout_marginStart="12dp">
+                     
+                     <TextView
+                         android:text="Ta Online"
+                         android:textColor="@color/white"
+                         android:textStyle="bold"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
+                         
+                     <TextView
+                         android:text="3+ years on Jiji"
+                         android:textColor="@color/grey"
+                         android:textSize="12sp"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:drawableStart="@android:drawable/ic_menu_myplaces"
+                         android:drawablePadding="4dp"/>
+                 </LinearLayout>
+                 
+                 <TextView
+                     android:text="View ads (4) >"
+                     android:textColor="@color/green_neon"
+                     android:layout_width="wrap_content"
+                     android:layout_height="wrap_content"/>
+             </LinearLayout>
+            
+            <!-- Bottom spacing for nav bar if overlaid, though here content pushes down -->
+            <View android:layout_width="match_parent" android:layout_height="80dp"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    
+    <!-- User requested bottom nav might be part of an activity or fragment. 
+         Usually Detail pages don't have bottom nav, but in the screenshot it does.
+         If I want it here, I can duplicate the BottomNavigationView. 
+         But typically it's bad practice to nest Navigation. 
+         I will stick to the scrollable content above requested.
+         Or add a dummy bottom nav layout at bottom of frame layout. -->
+         
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
